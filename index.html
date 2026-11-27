@@ -34,125 +34,184 @@ src="https://www.facebook.com/tr?id=3168568770201199&ev=PageView&noscript=1"/>
   box-sizing: border-box;
 }
 
-html {
+html, body {
+  width: 100%;
   min-height: 100%;
   background: #080503;
 }
 
 body {
-  width: 100%;
   min-height: 100vh;
-  background: #080503;
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100svh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 0 32px;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
   color: white;
   overflow-x: hidden;
+  padding: 16px 0;
+  background:
+    radial-gradient(ellipse at center, #160902 0%, #080503 65%);
 }
 
+/* MAIN CARD */
+
 .main-card {
-  width: 100%;
+  width: calc(100% - 64px);
   max-width: 770px;
-  min-height: 990px;
-  border: 1px solid rgba(255, 115, 25, 0.30);
-  border-radius: 48px;
-  background: linear-gradient(145deg, #1d0c05, #100703);
+  min-height: 0;
+  padding: clamp(22px, 5.5vw, 52px);
+  border: 1px solid rgba(255, 112, 22, 0.28);
+  border-radius: clamp(30px, 5.2vw, 48px);
+
+  background: linear-gradient(
+    145deg,
+    #1e0d06,
+    #100703
+  );
+
   box-shadow:
-    0 0 40px rgba(255, 90, 0, 0.08),
-    inset 0 0 30px rgba(255, 90, 0, 0.03);
+    0 0 45px rgba(255, 85, 0, 0.08),
+    inset 0 0 30px rgba(255, 90, 0, 0.035);
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 50px;
-  animation: appear 1s ease;
+
+  animation: appear 0.9s ease;
 }
 
+/* IMAGE BOX */
+
 .logo-box {
-  width: 318px;
-  height: 318px;
-  max-width: 80%;
-  padding: 8px;
-  border-radius: 47px;
-  background: linear-gradient(135deg, #ff941e, #ff3909);
-  box-shadow: 0 0 35px rgba(255, 90, 0, 0.45);
-  margin-bottom: 36px;
-  animation: glow 2s infinite alternate;
+  width: min(38vw, 318px);
+  aspect-ratio: 1 / 1;
+  padding: 7px;
+  flex-shrink: 0;
+
+  border-radius: clamp(25px, 5vw, 47px);
+
+  background: linear-gradient(
+    135deg,
+    #ff941e,
+    #ff3d0a
+  );
+
+  box-shadow:
+    0 0 25px rgba(255, 90, 0, 0.45),
+    0 0 55px rgba(255, 90, 0, 0.15);
+
+  margin-bottom: clamp(18px, 4.5vw, 38px);
+
+  animation: logoGlow 2s infinite alternate;
 }
 
 .logo-inner {
   width: 100%;
   height: 100%;
-  border-radius: 39px;
   border: 3px solid #0b0705;
+  border-radius: inherit;
   background: #251006;
   overflow: hidden;
+
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 }
 
 .logo-inner img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  display: block;
 }
 
+/* HEADLINE */
+
 h1 {
+  width: 100%;
   color: #ffc09a;
-  font-size: clamp(27px, 5vw, 58px);
+  font-size: clamp(23px, 6.1vw, 58px);
   font-weight: 400;
-  letter-spacing: 4px;
-  margin-bottom: 5px;
+  letter-spacing: clamp(1px, 0.7vw, 5px);
+  line-height: 1.25;
+  margin-bottom: 2px;
+  white-space: nowrap;
   text-shadow: 0 0 15px rgba(255, 100, 20, 0.3);
 }
 
+/* FIRE */
+
 .fire {
-  font-size: 75px;
+  font-size: clamp(42px, 9vw, 75px);
   line-height: 1.2;
-  margin-top: 0;
-  margin-bottom: 10px;
+  margin-bottom: clamp(10px, 2vw, 16px);
   filter: drop-shadow(0 0 15px #ff5b13);
-  animation: fire 1.5s infinite alternate;
+  animation: fireMove 1.5s infinite alternate;
 }
 
+/* ORANGE LINE */
+
 .line {
-  height: 3px;
   width: 105px;
-  background: linear-gradient(90deg, transparent, #ff6015, transparent);
-  margin-bottom: 35px;
+  height: 3px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff6015,
+    transparent
+  );
+  margin-bottom: clamp(18px, 4vw, 35px);
   box-shadow: 0 0 10px #ff5a0b;
 }
 
+/* DESCRIPTION */
+
 .description {
   color: #ffb78e;
-  font-size: 28px;
+  font-size: clamp(14px, 3.4vw, 28px);
   font-weight: 600;
   line-height: 1.35;
   max-width: 590px;
-  margin-bottom: 42px;
+  margin-bottom: clamp(22px, 4.7vw, 42px);
 }
+
+/* TELEGRAM BUTTON */
 
 .join-btn {
   width: 100%;
-  min-height: 140px;
+  min-height: clamp(62px, 15.2vw, 140px);
+  padding: 10px;
+  flex-shrink: 0;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
-  background: linear-gradient(110deg, #ff8018, #ed3906);
+  gap: clamp(7px, 1.5vw, 14px);
+
   border: 2px solid rgba(255, 190, 130, 0.35);
-  border-radius: 30px;
-  color: white;
+  border-radius: clamp(18px, 3.3vw, 30px);
+
+  background: linear-gradient(
+    110deg,
+    #ff8018,
+    #ed3906
+  );
+
+  color: #fff;
   text-decoration: none;
-  font-size: 37px;
+  font-size: clamp(19px, 4.1vw, 37px);
   font-weight: 800;
-  letter-spacing: 2px;
-  box-shadow: 0 0 30px rgba(255, 75, 0, 0.35);
-  transition: 0.3s;
+  letter-spacing: clamp(0px, 0.5vw, 2px);
+
+  box-shadow:
+    0 0 25px rgba(255, 75, 0, 0.35),
+    0 10px 30px rgba(255, 75, 0, 0.15);
+
+  transition: transform 0.25s;
   animation: buttonGlow 2s infinite alternate;
 }
 
@@ -161,122 +220,84 @@ h1 {
 }
 
 .plane {
-  font-size: 31px;
+  font-size: clamp(18px, 3.5vw, 31px);
 }
+
+/* FOOTER */
 
 .footer {
   color: #b98b71;
-  font-size: 22px;
-  margin-top: 33px;
+  font-size: clamp(14px, 2.5vw, 22px);
+  margin-top: clamp(17px, 3.5vw, 33px);
 }
 
-@keyframes glow {
-  from { box-shadow: 0 0 20px rgba(255,90,0,.3); }
-  to { box-shadow: 0 0 42px rgba(255,90,0,.65); }
+/* ANIMATIONS */
+
+@keyframes logoGlow {
+  from {
+    box-shadow: 0 0 20px rgba(255,90,0,.3);
+  }
+  to {
+    box-shadow: 0 0 42px rgba(255,90,0,.65);
+  }
 }
 
-@keyframes fire {
+@keyframes fireMove {
   from { transform: scale(1); }
   to { transform: scale(1.12); }
 }
 
 @keyframes buttonGlow {
-  from { box-shadow: 0 0 20px rgba(255,75,0,.3); }
-  to { box-shadow: 0 0 38px rgba(255,75,0,.55); }
+  from {
+    box-shadow: 0 0 18px rgba(255,75,0,.3);
+  }
+  to {
+    box-shadow: 0 0 35px rgba(255,75,0,.55);
+  }
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* MOBILE SIZE - REFERENCE SCREENSHOT */
-@media (max-width: 600px) {
-
-  body {
-    padding: 0 32px;
-    min-height: 100svh;
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
-
-  .main-card {
-    width: 100%;
-    min-height: 0;
-    padding: 52px 48px 55px;
-    border-radius: 48px;
-  }
-
-  .logo-box {
-    width: 318px;
-    height: 318px;
-    max-width: 100%;
-    margin-bottom: 36px;
-  }
-
-  h1 {
-    font-size: clamp(25px, 6vw, 39px);
-    letter-spacing: 3px;
-    white-space: nowrap;
-  }
-
-  .fire {
-    font-size: 75px;
-    margin-bottom: 10px;
-  }
-
-  .line {
-    margin-bottom: 35px;
-  }
-
-  .description {
-    font-size: 28px;
-    line-height: 1.35;
-    margin-bottom: 42px;
-  }
-
-  .join-btn {
-    min-height: 140px;
-    font-size: 37px;
-    border-radius: 30px;
-    gap: 12px;
-    white-space: nowrap;
-  }
-
-  .footer {
-    font-size: 22px;
-    margin-top: 33px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media (max-width: 390px) {
-  body {
-    padding: 0 16px;
-  }
+/* SMALL MOBILE SCREENS */
 
+@media (max-width: 380px) {
   .main-card {
-    padding: 40px 22px 42px;
+    width: calc(100% - 32px);
+    padding: 22px 18px;
   }
 
   .logo-box {
-    width: 265px;
-    height: 265px;
+    width: 38vw;
   }
 
   h1 {
-    font-size: 25px;
-    letter-spacing: 2px;
+    font-size: 22px;
+    letter-spacing: 1px;
   }
 
   .description {
-    font-size: 22px;
+    font-size: 13px;
   }
 
   .join-btn {
-    min-height: 100px;
-    font-size: 27px;
+    font-size: 18px;
   }
+}
 
-  .footer {
-    font-size: 17px;
+/* LARGE SCREENS */
+
+@media (min-width: 700px) {
+  .main-card {
+    width: min(83vw, 770px);
   }
 }
 </style>
@@ -304,12 +325,15 @@ h1 {
     Daily premium updates, straight to your Telegram.
   </p>
 
-  <a class="join-btn"
-     href="https://t.me/+NvfIAlOB3M45Y2Nl"
-     target="_blank"
-     rel="noopener noreferrer">
+  <a
+    class="join-btn"
+    href="https://t.me/+NvfIAlOB3M45Y2Nl"
+    target="_blank"
+    rel="noopener noreferrer">
+
     <span class="plane">✈</span>
     JOIN TELEGRAM
+
   </a>
 
   <div class="footer">
